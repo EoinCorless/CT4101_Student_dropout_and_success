@@ -12,6 +12,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import classification_report
 from sklearn.metrics import confusion_matrix
+from sklearn.preprocessing import label_binarize
+from sklearn.metrics import roc_curve, roc_auc_score
 
 #Functions
 def create_folder(folder_name):
@@ -63,23 +65,27 @@ x_test = test_df.drop("Target", axis=1)
 y_test = test_df["Target"]
 
 LogisticRegression_model = LogisticRegression(
-        C=0.05, #Inverse regulation strength (Default = 1.0)
-        l1_ratio=0.0, #l1/l2 mixture (Default = 0.0)
-        dual=False, #Whether or not to use dual formulation (Default = False)
-        tol=0.00001, #Tolerance for stopping criteria (Default = 0.0001)
-        fit_intercept=True, #Whether to calculate an intercept (Default = True)
-        intercept_scaling=1, #Scaling for intercept feature, only relevant for liblinear solver 
-        class_weight=None, #Weights assigned to different target classes (Default = None)
-        solver='newton-cg', #Optimisation Algorithm used (Default = "lbfgs")
-        max_iter=750, #Maximum number of iterations allowed (Default = 100)
+        tol = 0.00001, #Tolerance for stopping criteria (Default = 0.0001)
+        solver = 'newton-cg', #Optimisation Algorithm used (Default = "lbfgs")
+        penalty = None, #Regularisation 
+        max_iter = 500,#Maximum number of iterations allowed (Default = 100)
+        fit_intercept = False, #Whether to calculate an intercept (Default = True)
+        class_weight = 'balanced', #Weights assigned to different target classes (Default = None)
+        C = 1, #Maximum number of iterations allowed (Default = 100)
         random_state=23457974 #Essentially a seed, doesn't matter what this value is as long as its consistent between models/runs (Default is None)
     )
 
 LogisticRegression_model.fit(x_train, y_train)#Train baseline model
-y_pred = LogisticRegression_model.predict(x_test)#Generate predictions made
+y_pred_test = LogisticRegression_model.predict(x_test)#Generate predictions made (on testing data)
+y_pred_train = LogisticRegression_model.predict(x_train)#Generate predictions made (on training data)
 
+accuracy_test = round(accuracy_score(y_test, y_pred_test) * 100, 3)
+accuracy_train = round(accuracy_score(y_train, y_pred_train) * 100, 3)
+accuracy_dif = round(accuracy_train-accuracy_test,3)
 
-accuracy = round(accuracy_score(y_test, y_pred) * 100, 3)
-print("Accuracy:", accuracy, "%")
-print(classification_report(y_test, y_pred))
-print(confusion_matrix(y_test, y_pred))
+#Final Results
+print("ACCURACY:\nTraining data Accuracy:", accuracy_train, "%\nTest data Accuracy:", accuracy_test,"%\nDifference:",accuracy_dif,"%\n")
+print("Classification Report (Training)\n",classification_report(y_train, y_pred_train))
+print("Classification Report (Testing)\n",classification_report(y_test, y_pred_test))
+print("Confusion Matrix (Training)\n",confusion_matrix(y_train, y_pred_train))
+print("Confusion Matrix (Testing)\n",confusion_matrix(y_test, y_pred_test))
