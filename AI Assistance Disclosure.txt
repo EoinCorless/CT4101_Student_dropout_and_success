@@ -1,0 +1,14 @@
+AI Assistance Disclosure
+Eoin Corless
+23457974
+
+AI was used for the following purposes.
+->Copilot autocomplete in VS code (though this was used rarely)
+->Research
+->Information on what parameters exist in the various sklearn models
+->Information on how the sklearn package works
+->Assistance getting the test rigs (particularly KN test rig) working
+
+Ai was NOT used for writing the final report, writing the milestone
+reports, tuning the models, or any writing code except in the circumstances
+mentioned above.
