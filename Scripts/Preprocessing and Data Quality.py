@@ -39,7 +39,7 @@ df = df.rename(columns={"Daytime/evening attendance	": "Daytime/evening attendan
 df = df.rename(columns={"Nacionality": "Nationality"})
 df = df.rename(columns={"Nacionality": "Nationality"})
 df = df.rename(columns={"Nacionality": "Nationality"})
-df.to_csv(AUDIT_FOLDER / "fixed_data.csv", index=False)
+df.to_csv(PREPROCESSED_FOLDER / "fixed_data.csv", index=False)
 shape = df.shape #Expected output: (4424, 37)
 print("Shape after fixing delimiter:", shape)
 
